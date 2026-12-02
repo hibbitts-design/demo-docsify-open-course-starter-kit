@@ -241,6 +241,85 @@
     border-color: var(--button-bg);
 }
 
+/* announcement-card, added to an announcement (class="announcement announcement-card"): a calm, modern card.
+   A faint neutral background made from the page's own colours (a touch darker in light mode, lighter in dark mode),
+   a thin border, rounded corners and a slim bar and round bullets in the site's theme colour. Its headings read as
+   light labels when the box has its own h1 title: an h3 after it (such as Important Reminders) is bold at the size of
+   the text around it, and an h2 (such as the week) a little larger. A box titled with an h2 keeps its default heading
+   sizes, with a bold title and semibold labels. Plain announcements look as before */
+.markdown-section blockquote.announcement.announcement-card {
+  background-color: color-mix(in srgb, var(--color-text, #222) 4%, var(--color-bg, #fff));
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--color-text, #222) 12%, var(--color-bg, #fff));
+  border-left-color: var(--theme-color);
+  border-width: 1px 1px 1px 4px;
+  border-radius: 10px;
+  padding: 1.1em 1.4em;
+}
+
+/* small round bullets in the theme colour, in place of the announcement's diamond */
+.markdown-section blockquote.announcement.announcement-card ul li:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--theme-color);
+  margin-left: -16px;
+  margin-top: 0.62em;
+}
+
+/* date pills (class="badge") fully rounded, to match the card's rounded corners and button; badges elsewhere keep their shape */
+.markdown-section blockquote.announcement.announcement-card .badge {
+  border-radius: 999px;
+  padding-left: 0.6em;
+  padding-right: 0.6em;
+}
+
+/* headings in the card carry some weight (plain announcements show h2 to h6 at regular weight): a bold h2 title, semibold labels */
+.markdown-section blockquote.announcement.announcement-card h2 {
+  font-weight: 700;
+}
+.markdown-section blockquote.announcement.announcement-card h3,
+.markdown-section blockquote.announcement.announcement-card h4,
+.markdown-section blockquote.announcement.announcement-card h5,
+.markdown-section blockquote.announcement.announcement-card h6 {
+  font-weight: 600;
+  margin-top: 1rem;
+}
+.markdown-section blockquote.announcement.announcement-card h1 ~ h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  margin-top: 0.9rem;
+}
+
+.markdown-section blockquote.announcement.announcement-card h1 ~ h3 {
+  font-size: inherit;
+  font-weight: 700;
+  line-height: inherit;
+  margin-top: 1rem;
+}
+
+/* spacing: the same room inside the top and bottom edges, the week or module line just under the title, and the
+   same room before each label and the button */
+.markdown-section blockquote.announcement.announcement-card > :first-child {
+  margin-top: 0;
+}
+.markdown-section blockquote.announcement.announcement-card > :first-child + h2,
+.markdown-section blockquote.announcement.announcement-card > :first-child + p {
+  margin-top: 0.4rem;
+}
+.markdown-section blockquote.announcement.announcement-card > ul {
+  margin-bottom: 1rem;
+}
+
+@media only screen and (max-width: 480px) {
+  .markdown-section blockquote.announcement.announcement-card h1 ~ h2 {
+    font-size: 1.1rem;
+    line-height: 1.4rem;
+  }
+}
+
 .markdown-section .navpill {
   cursor: pointer;
   color: var(--color-mono-max) !important;
@@ -901,6 +980,12 @@ body:has(.markdown-section:empty) :is(aside.sidebar, button.sidebar-toggle) {
 .markdown-section :is(.card, .card-rounded):has(> h2 > a:not(.anchor)) a:not(h2 > a) {
   position: relative;
   z-index: 2;
+}
+
+/* Docsify puts an empty anchor link in front of a heading that is itself a link (such as a card title): it is hidden,
+   so keyboard and screen reader users meet only the heading's own link (the heading keeps its id for ?id= links) */
+.markdown-section :is(h1, h2, h3, h4, h5, h6) > a.anchor:has(> span:empty:only-child) {
+  display: none;
 }
 
 /* Guide and course card lists – used on their own, as in <div class="card-list-guides">, like any card-list
