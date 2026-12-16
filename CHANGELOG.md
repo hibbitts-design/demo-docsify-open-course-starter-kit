@@ -1,5 +1,17 @@
 # Changelog
 
+## [v2.3.14](https://github.com/hibbitts-design/docsify-open-course-starter-kit/releases/tag/v2.3.14)
+### 12/16/2026
+
+**Improved:**
+* Banners grow with large text, such as the 36px of a presented page, so they no longer become a thin strip
+
+## [v2.3.13](https://github.com/hibbitts-design/docsify-open-course-starter-kit/releases/tag/v2.3.13)
+### 12/14/2026
+
+**New:**
+* The Edit this Page link can go to the repository itself instead (`editThisPageLinkTo = 'repo'`), with a folder emoji – one link on every page to the course's files
+
 ## [v2.3.12](https://github.com/hibbitts-design/docsify-open-course-starter-kit/releases/tag/v2.3.12)
 ### 12/12/2026
 
